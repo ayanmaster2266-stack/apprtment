@@ -40,6 +40,14 @@ function summarise(unit) {
     availabilityLabel: unit.status === 'reserved' ? 'Reserved' : 'Available',
     nextAvailableDate: nextAvailableDate(unit, bookings),
     roomCount: unit.rooms.length,
+    // Preview of the residence's own panoramas for the overview page. Only
+    // equirectangular files are exposed here — never gallery photography.
+    rooms: unit.rooms.map((room) => ({
+      id: room.id,
+      name: room.name,
+      caption: room.caption,
+      pano: room.pano,
+    })),
     heroPhoto: unit.heroPhoto,
   };
 }
