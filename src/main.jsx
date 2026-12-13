@@ -10,6 +10,7 @@ import '@fontsource/jost/400.css';
 import '@fontsource/jost/500.css';
 import App from './App.jsx';
 import './styles.css';
+import './hero3d.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
