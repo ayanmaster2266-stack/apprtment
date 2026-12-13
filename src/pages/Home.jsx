@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
-import { fetchCollection, money } from '../api.js';
+import Building3D from '../components/Building3D.jsx';
+import PanoViewer from '../components/PanoViewer.jsx';
+import { fetchCollection, fetchUnit, money } from '../api.js';
+import { buildDemoUnit } from '../../shared/building.js';
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className="arrow">
@@ -74,30 +77,54 @@ export default function Home() {
   const units = data?.units || [];
   const featured = units[0];
 
+  const [tour, setTour] = useState(null);
+  const [tourLoading, setTourLoading] = useState(false);
+  const [tourError, setTourError] = useState('');
+
+  /*
+   * A room hotspot opens the residence's genuine panorama when that room has
+   * one. Model apartments — and rooms without a real panorama — open a clearly
+   * labelled demo preview instead of pretending to be the actual room.
+   */
+  const openRoom = useCallback(async (apartment, room) => {
+    if (!apartment || !room) return;
+    if (!apartment.bookable) {
+      setTour({ unit: buildDemoUnit(apartment), roomId: room.id, demo: true });
+      return;
+    }
+    setTourLoading(true);
+    setTourError('');
+    try {
+      const body = await fetchUnit(apartment.unitId);
+      const unit = body.unit;
+      const roomId = room.pano && unit.rooms.some((entry) => entry.id === room.pano)
+        ? room.pano
+        : unit.rooms[0]?.id;
+      setTour({ unit, roomId, demo: !room.pano });
+    } catch (error) {
+      setTourError(error.message || 'Unable to open that tour.');
+    } finally {
+      setTourLoading(false);
+    }
+  }, []);
+
   return (
     <div className="page">
       <Nav />
 
-      <section className="hero">
-        <div className="hero__media">
-          <img
-            src={building?.exterior || '/media/photos/1600585154340-be6161a56a0c.jpg'}
-            alt="LuxeStay Marina Residences exterior at dusk"
-          />
-        </div>
-        <div className="hero__scrim" aria-hidden="true" />
-        <div className="hero__content">
+      <Building3D onOpenRoom={openRoom}>
+        <div className="hero3d__copy">
           <p className="eyebrow">Marina District · Residences &amp; short stays</p>
-          <h1>
+          <h1 className="hero3d__title">
             Twelve floors
             <br />
             above the water.
           </h1>
-          <p className="hero__lead">
+          <p className="hero3d__lead">
             A private collection of four architect-designed residences with full-service hospitality.
-            Explore every room in 360° before you arrive.
+            Rotate the tower, open any floor, and step inside every room in 360°.
           </p>
-          <div className="hero__actions">
+          <div className="hero3d__actions">
             <a className="btn btn--gold" href="#residences">
               View residences
             </a>
@@ -106,7 +133,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="hero__strip">
+        <div className="hero3d__strip">
           <div>
             <strong>{building?.floors ?? 12}</strong>
             <span>Floors</span>
@@ -124,7 +151,7 @@ export default function Home() {
             <span>Concierge</span>
           </div>
         </div>
-      </section>
+      </Building3D>
 
       <section className="section building" id="building">
         <div className="section__inner building__grid">
@@ -318,6 +345,21 @@ export default function Home() {
           </a>
         </div>
       </section>
+
+      {tour && (
+        <PanoViewer
+          unit={tour.unit}
+          initialRoomId={tour.roomId}
+          demo={tour.demo}
+          onClose={() => setTour(null)}
+        />
+      )}
+      {tourLoading && (
+        <p className="hero3d__tour-note" role="status">Opening the residence…</p>
+      )}
+      {tourError && (
+        <p className="hero3d__tour-note hero3d__tour-note--error" role="alert">{tourError}</p>
+      )}
 
       <Footer />
     </div>
