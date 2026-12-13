@@ -1,0 +1,723 @@
+/* ==========================================================================
+   LuxeStay — interactive 3D building hero
+   Scoped to the homepage hero only; the rest of the design system is
+   untouched and every colour comes from the existing tokens.
+   ========================================================================== */
+
+.hero3d {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 78% 12%, rgba(198, 168, 106, 0.16), transparent 62%),
+    radial-gradient(90% 70% at 12% 88%, rgba(78, 104, 124, 0.2), transparent 60%),
+    linear-gradient(180deg, #060708 0%, #0a0c0e 58%, #07080a 100%);
+  isolation: isolate;
+}
+
+.hero3d__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero3d__stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.hero3d__stage canvas:active {
+  cursor: grabbing;
+}
+
+.hero3d__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(6, 7, 8, 0.92) 0%, rgba(6, 7, 8, 0.72) 32%, rgba(6, 7, 8, 0) 58%),
+    linear-gradient(180deg, rgba(6, 7, 8, 0.75) 0%, rgba(6, 7, 8, 0) 26%, rgba(6, 7, 8, 0.9) 100%);
+}
+
+/* ---------------------------------------------------------------- copy ---- */
+
+.hero3d__copy {
+  position: absolute;
+  z-index: 3;
+  top: clamp(96px, 17vh, 168px);
+  left: var(--gutter);
+  width: min(30rem, 42vw);
+  pointer-events: none;
+}
+
+.hero3d__copy > * {
+  pointer-events: auto;
+}
+
+.hero3d__title {
+  margin: 0.42em 0 0;
+  font-size: clamp(2.1rem, 4.6vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+}
+
+.hero3d__lead {
+  margin: 1.15em 0 0;
+  max-width: 30rem;
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  line-height: 1.62;
+  color: var(--cream-dim);
+}
+
+.hero3d__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 1.75em;
+}
+
+/* --------------------------------------------------------------- strip ---- */
+
+.hero3d__strip {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(18px, 3.4vh, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 5vw, 64px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.hero3d__strip > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero3d__strip strong {
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+
+.hero3d__strip span {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ----------------------------------------------------------------- hud ---- */
+
+.hero3d__hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero3d__hud > * {
+  pointer-events: auto;
+}
+
+/* ---------------------------------------------------------------- rail ---- */
+
+.hero3d__rail {
+  position: absolute;
+  top: 50%;
+  right: clamp(14px, 2vw, 30px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 12, 14, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hero3d__rail-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+}
+
+.hero3d__rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero3d__floor {
+  width: 34px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cream-dim);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background 0.28s var(--ease),
+    color 0.28s var(--ease),
+    border-color 0.28s var(--ease);
+}
+
+.hero3d__floor:hover {
+  background: rgba(244, 240, 232, 0.09);
+  color: var(--cream);
+}
+
+.hero3d__floor.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #14100a;
+  font-weight: 600;
+}
+
+.hero3d__floor:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------- panel ---- */
+
+.hero3d__panel {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(112px, 17vh, 190px);
+  width: min(23rem, 34vw);
+  max-height: min(46vh, 26rem);
+  overflow-y: auto;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(12, 14, 17, 0.78);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: 0 26px 60px -28px rgba(0, 0, 0, 0.85);
+  animation: hero3d-panel-in 0.42s var(--ease) both;
+  scrollbar-width: thin;
+}
+
+@keyframes hero3d-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero3d__panel-eyebrow {
+  margin: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero3d__panel-title {
+  margin: 0.5em 0 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--cream);
+}
+
+.hero3d__panel-body {
+  margin: 0.7em 0 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--cream-dim);
+}
+
+.hero3d__legend {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.hero3d__legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero3d__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(244, 240, 232, 0.34);
+}
+
+.hero3d__dot--live {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 168, 106, 0.22);
+}
+
+.hero3d__list,
+.hero3d__rooms {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero3d__apt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(244, 240, 232, 0.03);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.hero3d__apt:hover {
+  background: rgba(244, 240, 232, 0.08);
+  border-color: var(--line-strong);
+  transform: translateX(2px);
+}
+
+.hero3d__apt-no {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.hero3d__apt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.hero3d__apt-name {
+  font-size: 0.86rem;
+  color: var(--cream);
+}
+
+.hero3d__apt-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.hero3d__tag {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero3d__tag.is-live {
+  border-color: rgba(198, 168, 106, 0.5);
+  color: var(--gold);
+}
+
+.hero3d__room {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(244, 240, 232, 0.03);
+  color: var(--cream-dim);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.hero3d__room:hover {
+  background: rgba(198, 168, 106, 0.12);
+  border-color: rgba(198, 168, 106, 0.42);
+  color: var(--cream);
+}
+
+.hero3d__panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.hero3d__primary {
+  padding: 11px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--gold);
+  color: #14100a;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.hero3d__primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -12px rgba(198, 168, 106, 0.7);
+}
+
+.hero3d__back {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.hero3d__back:hover {
+  color: var(--cream);
+  border-color: var(--line-strong);
+}
+
+/* ------------------------------------------------------------ controls ---- */
+
+.hero3d__controls {
+  position: absolute;
+  right: clamp(14px, 2vw, 30px);
+  bottom: clamp(112px, 17vh, 190px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero3d__control {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(10, 12, 14, 0.66);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--cream-dim);
+  cursor: pointer;
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+
+.hero3d__control:hover {
+  color: var(--cream);
+  border-color: var(--gold);
+  background: rgba(198, 168, 106, 0.16);
+}
+
+.hero3d__control svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------ hotspots ---- */
+
+.hero3d__hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero3d__hotspot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(198, 168, 106, 0.55);
+  border-radius: 999px;
+  background: rgba(10, 12, 14, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--cream);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+  will-change: transform;
+}
+
+.hero3d__hotspot:hover {
+  background: rgba(198, 168, 106, 0.9);
+  border-color: var(--gold);
+  color: #14100a;
+}
+
+.hero3d__hotspot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 168, 106, 0.25);
+}
+
+.hero3d__hotspot:hover .hero3d__hotspot-dot {
+  background: #14100a;
+  box-shadow: none;
+}
+
+.hero3d__hotspot-tag {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+/* -------------------------------------------------------------- states ---- */
+
+.hero3d__loading {
+  position: absolute;
+  z-index: 5;
+  inset: auto 0 50% 0;
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero3d__tour-note {
+  position: fixed;
+  z-index: 95;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(10, 12, 14, 0.92);
+  color: var(--cream-dim);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+
+.hero3d__tour-note--error {
+  border-color: rgba(226, 122, 108, 0.5);
+  color: #f0b4ac;
+}
+
+.viewer__demo-note {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 7px 14px;
+  border: 1px solid rgba(198, 168, 106, 0.5);
+  border-radius: 999px;
+  background: rgba(10, 12, 14, 0.86);
+  color: var(--gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ tablet ----- */
+
+@media (max-width: 1080px) {
+  .hero3d__copy {
+    width: min(26rem, 52vw);
+  }
+
+  .hero3d__panel {
+    width: min(20rem, 40vw);
+  }
+}
+
+/* ------------------------------------------------------------ mobile ----- */
+
+@media (max-width: 760px) {
+  .hero3d {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 8px;
+  }
+
+  .hero3d__scrim {
+    background:
+      linear-gradient(180deg, rgba(6, 7, 8, 0.9) 0%, rgba(6, 7, 8, 0.18) 34%, rgba(6, 7, 8, 0.86) 74%, rgba(6, 7, 8, 0.97) 100%);
+  }
+
+  .hero3d__copy {
+    position: static;
+    width: auto;
+    padding: 0 var(--gutter);
+    margin-top: auto;
+    order: 1;
+  }
+
+  .hero3d__title {
+    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+  }
+
+  .hero3d__lead {
+    font-size: 0.88rem;
+    max-width: none;
+  }
+
+  .hero3d__actions {
+    gap: 8px;
+  }
+
+  .hero3d__panel {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 18px var(--gutter) 0;
+    order: 2;
+  }
+
+  .hero3d__rail {
+    top: auto;
+    bottom: 128px;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: row;
+    padding: 7px 10px;
+    border-radius: 999px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .hero3d__rail-label {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.12em;
+  }
+
+  .hero3d__rail-list {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hero3d__rail-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero3d__floor {
+    width: 30px;
+    height: 24px;
+    flex: 0 0 auto;
+  }
+
+  .hero3d__controls {
+    right: 12px;
+    bottom: 186px;
+    flex-direction: row;
+  }
+
+  .hero3d__control {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero3d__strip {
+    position: static;
+    order: 3;
+    margin: 18px var(--gutter) 10px;
+    gap: 16px 26px;
+    padding-top: 12px;
+  }
+
+  .hero3d__strip strong {
+    font-size: 1rem;
+  }
+
+  .hero3d__hotspot {
+    font-size: 0.62rem;
+    padding: 5px 8px;
+  }
+
+  .hero3d__hotspot-tag {
+    display: none;
+  }
+
+  .viewer__demo-note {
+    bottom: 86px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero3d__panel {
+    animation: none;
+  }
+}
