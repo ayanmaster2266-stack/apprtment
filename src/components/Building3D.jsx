@@ -614,11 +614,15 @@ function createBuildingScene(host, options) {
     });
   };
 
+  let paused = false;
+
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (!visible) return;
+    /* The fullscreen viewer runs its own WebGL context; stop drawing the tower
+       behind it so the two never compete for the same GPU. */
+    if (!visible || paused) return;
 
     if (!reduced && !dragging && now - lastInteraction > 5000) state.azT += dt * 0.055;
 
@@ -674,6 +678,10 @@ function createBuildingScene(host, options) {
 
   return {
     setSelection,
+    setPaused(value) {
+      paused = Boolean(value);
+      last = performance.now();
+    },
     zoom(direction) {
       state.radiusT = clamp(state.radiusT * (direction > 0 ? 0.86 : 1.16), MIN_RADIUS, MAX_RADIUS);
       lastInteraction = performance.now();
@@ -711,7 +719,7 @@ function createBuildingScene(host, options) {
 
 /* ------------------------------------------------------------- component */
 
-export default function Building3D({ children, onOpenRoom }) {
+export default function Building3D({ children, onOpenRoom, paused = false }) {
   const hostRef = useRef(null);
   const sceneRef = useRef(null);
   const pickRef = useRef(null);
@@ -762,6 +770,10 @@ export default function Building3D({ children, onOpenRoom }) {
   useEffect(() => {
     sceneRef.current?.setSelection(sel);
   }, [sel]);
+
+  useEffect(() => {
+    sceneRef.current?.setPaused(paused);
+  }, [paused]);
 
   useEffect(() => {
     const onKey = (event) => {
