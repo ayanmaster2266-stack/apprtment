@@ -12,7 +12,7 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
  * The sphere texture is always one of the residence's own equirectangular
  * panoramas — gallery photographs are never rendered here.
  */
-export default function PanoViewer({ unit, initialRoomId, onClose }) {
+export default function PanoViewer({ unit, initialRoomId, onClose, demo = false }) {
   const stageRef = useRef(null);
   const hostRef = useRef(null);
   const sceneRef = useRef(null);
@@ -481,6 +481,12 @@ export default function PanoViewer({ unit, initialRoomId, onClose }) {
         <span className="viewer__badge-dot" />
         360° panorama · {String(roomIndex + 1).padStart(2, '0')} / {String(roomCount).padStart(2, '0')}
       </div>
+
+      {demo && (
+        <p className="viewer__demo-note">
+          Demo preview · not a photograph of this apartment
+        </p>
+      )}
 
       {loading && (
         <div className="viewer__loader" aria-live="polite">
