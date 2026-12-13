@@ -1692,6 +1692,46 @@ p {
   background: linear-gradient(180deg, rgba(5, 6, 8, 0.82) 0%, rgba(5, 6, 8, 0) 100%);
 }
 
+.viewer__top-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewer__close {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 11, 14, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--cream);
+  transition:
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    background 0.35s var(--ease);
+}
+
+.viewer__close:hover {
+  border-color: var(--gold);
+  color: var(--gold-soft);
+  background: rgba(201, 169, 106, 0.14);
+}
+
+.viewer__close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .viewer__title {
   display: grid;
   gap: 5px;
@@ -1891,7 +1931,8 @@ p {
   white-space: nowrap;
 }
 
-.viewer__arrow {
+.viewer__arrow,
+.viewer__nav {
   flex: 0 0 auto;
   width: 42px;
   height: 42px;
@@ -1908,12 +1949,14 @@ p {
     color 0.35s var(--ease);
 }
 
-.viewer__arrow:hover {
+.viewer__arrow:hover,
+.viewer__nav:hover {
   border-color: var(--gold);
   color: var(--gold-soft);
 }
 
-.viewer__arrow svg {
+.viewer__arrow svg,
+.viewer__nav svg {
   width: 17px;
   height: 17px;
   fill: none;
@@ -2480,7 +2523,8 @@ p {
     padding: 8px 13px;
   }
 
-  .viewer__arrow {
+  .viewer__arrow,
+  .viewer__nav {
     width: 38px;
     height: 38px;
   }
