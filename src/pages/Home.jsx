@@ -112,7 +112,7 @@ export default function Home() {
     <div className="page">
       <Nav />
 
-      <Building3D onOpenRoom={openRoom}>
+      <Building3D onOpenRoom={openRoom} paused={Boolean(tour)}>
         <div className="hero3d__copy">
           <p className="eyebrow">Marina District · Residences &amp; short stays</p>
           <h1 className="hero3d__title">
