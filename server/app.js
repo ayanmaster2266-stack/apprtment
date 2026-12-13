@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   UNITS,
+  BUILDING,
   getUnit,
   quote,
   checkAvailability,
@@ -54,12 +55,7 @@ export function createApp() {
 
   app.get('/api/units', (_req, res) => {
     res.json({
-      building: {
-        name: 'LuxeStay Marina Residences',
-        address: '1 Harbour Crescent, Marina District',
-        floors: 12,
-        residences: UNITS.length,
-      },
+      building: BUILDING,
       units: UNITS.map(summarise),
       generatedAt: new Date().toISOString(),
     });

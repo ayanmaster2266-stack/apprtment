@@ -272,6 +272,18 @@ export const UNITS = [
   },
 ];
 
+export const BUILDING = {
+  name: 'LuxeStay Marina Residences',
+  address: '1 Harbour Crescent, Marina District',
+  floors: 12,
+  residences: UNITS.length,
+  exterior: '/media/photos/1600585154340-be6161a56a0c.jpg',
+  tower: '/media/photos/1600607687939-ce8a6c25118c.jpg',
+  detail: '/media/photos/1512917774080-9991f1c4c750.jpg',
+  intro:
+    'Twelve storeys of pale stone and bronze framing, set back from the harbour promenade behind a private garden. LuxeStay Marina Residences holds a small collection of full-floor homes, each with its own outlook and its own 360° walkthrough.',
+};
+
 export const TAX_RATE = 0.07;
 export const SERVICE_RATE = 0.08;
 export const MAX_NIGHTS = 30;
