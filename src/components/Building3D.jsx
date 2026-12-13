@@ -726,6 +726,8 @@ export default function Building3D({ children, onOpenRoom, paused = false }) {
   const hotRefs = useRef({});
   const [sel, setSel] = useState({ floor: null, aptId: null });
   const [status, setStatus] = useState('loading');
+  const selRef = useRef(sel);
+  selRef.current = sel;
 
   const selectedApartment = sel.aptId ? getApartment(sel.aptId) : null;
   const activeFloor = selectedApartment ? selectedApartment.floor : sel.floor;
@@ -748,7 +750,14 @@ export default function Building3D({ children, onOpenRoom, paused = false }) {
     setSel({ floor: null, aptId: null });
   };
 
+  /*
+   * The fullscreen viewer runs its own WebGL context. Keeping two contexts alive
+   * at once stalls the click that opens a tour on low-power devices, so the tower
+   * is released while the viewer is open and rebuilt around the current
+   * selection when it closes.
+   */
   useEffect(() => {
+    if (paused) return undefined;
     const host = hostRef.current;
     if (!host) return undefined;
     let scene;
@@ -760,20 +769,17 @@ export default function Building3D({ children, onOpenRoom, paused = false }) {
       return undefined;
     }
     sceneRef.current = scene;
+    scene.setSelection(selRef.current);
     setStatus('ready');
     return () => {
       scene.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [paused]);
 
   useEffect(() => {
     sceneRef.current?.setSelection(sel);
   }, [sel]);
-
-  useEffect(() => {
-    sceneRef.current?.setPaused(paused);
-  }, [paused]);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -963,7 +969,7 @@ export default function Building3D({ children, onOpenRoom, paused = false }) {
         </div>
       </div>
 
-      {selectedApartment && (
+      {selectedApartment && !paused && (
         <div className="hero3d__hotspots" aria-label="Rooms">
           {selectedApartment.rooms.map((room) => (
             <button
