@@ -9,9 +9,10 @@ export default defineConfig({
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three'],
-          vendor: ['react', 'react-dom', 'react-router-dom'],
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) return 'three';
+          if (/node_modules\/(react|react-dom|react-router)/.test(id)) return 'vendor';
+          return undefined;
         },
       },
     },
