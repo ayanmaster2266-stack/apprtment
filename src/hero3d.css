@@ -134,6 +134,7 @@
 
 .hero3d__rail {
   position: absolute;
+  z-index: 6;
   top: 50%;
   right: clamp(14px, 2vw, 30px);
   transform: translateY(-50%);
@@ -203,6 +204,7 @@
 
 .hero3d__panel {
   position: absolute;
+  z-index: 6;
   left: var(--gutter);
   bottom: clamp(112px, 17vh, 190px);
   width: min(23rem, 34vw);
@@ -433,6 +435,7 @@
 
 .hero3d__controls {
   position: absolute;
+  z-index: 6;
   right: clamp(14px, 2vw, 30px);
   bottom: clamp(112px, 17vh, 190px);
   display: flex;
